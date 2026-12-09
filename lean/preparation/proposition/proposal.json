@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be a finite group, let $\\pi$ be a nonempty set of primes",
+      "id": "finite-group-and-primes",
+      "lean_fragment": "∀ (G : Type) [Group G] [Finite G],\n    ∀ π : Set ℕ, (∀ p : ℕ, p ∈ π → p.Prime) → π.Nonempty →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The set $G_\\pi$ consists of the elements of $G$ whose orders have all prime divisors in $\\pi$.",
+      "id": "pi-elements",
+      "lean_fragment": "{x | ∀ p : ℕ, p.Prime → p ∣ orderOf x → p ∈ π}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The subgroup $O_\\pi(G)$ is the largest normal subgroup of $G$ whose order has all prime divisors in $\\pi$.",
+      "id": "normal-pi-core",
+      "lean_fragment": "sSup {N : Subgroup G | N.Normal ∧ MartinezLargestOrderPrimeTarget.isPiSubgroup π N}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and let $x\\in G_\\pi\\setminus O_\\pi(G)$.",
+      "id": "element-eligibility",
+      "lean_fragment": "∀ x : G, x ∈ MartinezLargestOrderPrimeTarget.piElements G π → x ∉ MartinezLargestOrderPrimeTarget.piCore G π →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The set $C_G(x)_\\pi=G_\\pi\\cap C_G(x)$ consists of the $\\pi$-elements commuting with $x$.",
+      "id": "fixed-element-commuting-fraction",
+      "lean_fragment": "  (Nat.card {y : G // y ∈ MartinezLargestOrderPrimeTarget.piElements G π ∧ y ∈ Subgroup.centralizer ({x} : Set G)} : ℚ) /\n    (Nat.card {y : G // y ∈ MartinezLargestOrderPrimeTarget.piElements G π} : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $o(x)$ for the order of $x$, and let $q$ be its largest prime divisor.",
+      "id": "largest-prime-of-order",
+      "lean_fragment": "∃ q : ℕ, q.Prime ∧ q ∣ orderOf x ∧\n          (∀ p : ℕ, p.Prime → p ∣ orderOf x → p ≤ q)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\frac{|C_G(x)_\\pi|}{|G_\\pi|}\\le \\frac{1}{q}$$",
+      "id": "weak-reciprocal-bound",
+      "lean_fragment": "MartinezLargestOrderPrimeTarget.commutingFraction G π x ≤ 1 / (q : ℚ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8c5d954f1541153b65f7f64ee5352ee0318c2f01",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target expresses the universal affirmative assertion of the largest-prime question using a rational ratio of cardinalities and an explicit maximum prime divisor witness.",
+      "credit": "Juan Martínez proposed this question in arXiv:2307.09868v3, §4, p. 16, following Theorem 4.7. TrureTuring formalized a subsequent refutation in its fixed result declaration.",
+      "motivation": "Martínez’s Theorem A bounds the fraction of π-elements commuting with an eligible fixed element by the reciprocal of the least prime in π. The order of the element can have a larger prime factor, which motivates his proposed stronger bound.",
+      "statement": "Let $G$ be a finite group, let $\\pi$ be a nonempty set of primes, and let $x\\in G_\\pi\\setminus O_\\pi(G)$. Write $o(x)$ for the order of $x$, and let $q$ be its largest prime divisor. Does the bound\n\n$$\\frac{|C_G(x)_\\pi|}{|G_\\pi|}\\le \\frac{1}{q}$$\n\nhold for all such $G$, $\\pi$, and $x$?",
+      "title": "Martínez’s largest prime divisor question for commuting π-elements"
+    },
+    "zh": {
+      "contribution": "冻结 Lean 目标用有限集合基数的有理数比值与显式的最大素因子见证，表达原文最大素因子问题的全称肯定命题。",
+      "credit": "Juan Martínez 在 arXiv:2307.09868v3 第 4 节第 16 页定理 4.7 证明后的末段提出此问。TrureTuring 随后在固定版本的 result 声明中形式化了否证。",
+      "motivation": "Martínez 的定理 A 用 π 中最小素数的倒数，限制与固定核外 π-元素交换的 π-元素所占比例。元素阶可能含有更大的素因子，因而产生所录的加强问题。",
+      "statement": "设 $G$ 为有限群，$\\pi$ 为非空的素数集合，且 $x\\in G_\\pi\\setminus O_\\pi(G)$。记 $x$ 的阶为 $o(x)$，令 $q$ 为 $o(x)$ 的最大素因子。对于所有这样的 $G$、$\\pi$ 和 $x$，下列不等式是否成立？\n\n$$\\frac{|C_G(x)_\\pi|}{|G_\\pi|}\\le \\frac{1}{q}$$",
+      "title": "Martínez 关于 π-元素交换比例的最大素因子问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-221259-0ED3-MartinezLargestOrderPrimeCommuting",
+  "review_scope": {
+    "boundary_cases": "The identity is a π-element and belongs to the normal π-core. It contributes to the positive denominator and is excluded as x, so the order of x has at least one prime divisor. When no x qualifies the universal implication is vacuous on that group and prime set.",
+    "correspondence": {
+      "conclusion": "For each eligible x the maximal prime q dividing its order provides the proposed upper bound 1/q on the fixed-element fraction, with equality allowed.",
+      "correspondence": "The order, subgroup and centralizer definitions give the indicated finite cardinalities. Both sides are rational, and the maximality inequalities uniquely identify the prime selected in the paper.",
+      "definitions": "Element orders determine π-membership, subgroup orders determine normal π-subgroups, and the singleton centralizer gives the elements commuting with the fixed x. The normal π-core is the join of those normal subgroups.",
+      "hypotheses": "The source ranges over finite groups, nonempty sets of primes and elements in the set difference between the π-elements and the normal π-core. The Lean prime-membership and nonemptiness premises encode these assumptions.",
+      "reviewer": "site-review-3Z_57LbUQLgI-7m-h5g7hI-MgCLO3r8d20KY0n4H1I4",
+      "scope": "The target covers the largest-prime refinement of Theorem A. The original Theorem A retains its least-prime-in-π bound, Theorem B has a generalized Fitting subgroup hypothesis, and the smallest prime dividing the element order is a separate question in §1.",
+      "source_statement": "The final paragraph of §4, p. 16, asks for Theorem A with the reciprocal of the largest prime dividing the order of x. Theorem A on p. 2 gives the finite-group and core-exclusion hypotheses."
+    },
+    "dependencies": "The target imports Mathlib for finite cardinality, orderOf, subgroup joins, the singleton centralizer and rational arithmetic. The separately credited refutation imports the fixed TrureTuring declaration through Solution.lean.",
+    "domains": "The Lean proposition ranges over finite group types, arbitrary sets of natural primes and elements of the group. Every finite group can be represented on a finite carrier in Type by transport of structure.",
+    "nonvacuity": "The fixed upstream result exhibits an eligible element of order 10 in the product of dihedral groups of orders 6 and 10 for the prime set {2,5}. The maximum prime is 5 and the computed fraction is 1/4.",
+    "preparer": "site-publication-8c5d954f1541153b65f7f64ee5352ee0318c2f01",
+    "reviewer": "site-review-3Z_57LbUQLgI-7m-h5g7hI-MgCLO3r8d20KY0n4H1I4",
+    "source_sha256": "f7efde9d09cbf11e4b79e0e446872b5f13e529e81e0aa82fc88484259d5d36da",
+    "target_digest": "b15635c646d04d9a8380bf357916ede0e722e3913572bb26a7240b104258e387"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Juan Martínez"
+    ],
+    "locator": "arXiv:2307.09868v3, §4, final paragraph immediately after the proof of Theorem 4.7, printed and PDF p. 16. Theorem A and the introductory discussion following Theorem B are in §1, p. 2.",
+    "path": "README.md",
+    "prior_credit": "Juan Martínez proved Theorem A with the reciprocal of the smallest prime in π and asked whether the largest prime divisor of the element order could be used. TrureTuring formalized a counterexample to the proposed replacement in the cited fixed declaration.",
+    "revision": "8c5d954f1541153b65f7f64ee5352ee0318c2f01",
+    "sha256": "f7efde9d09cbf11e4b79e0e446872b5f13e529e81e0aa82fc88484259d5d36da"
+  },
+  "source_digest": "f7efde9d09cbf11e4b79e0e446872b5f13e529e81e0aa82fc88484259d5d36da",
+  "sources": {
+    "README.md": {
+      "sha256": "f7efde9d09cbf11e4b79e0e446872b5f13e529e81e0aa82fc88484259d5d36da"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- G_π: elements whose order has no prime divisor outside π; includes 1. -/\ndef MartinezLargestOrderPrimeTarget.piElements (G : Type*) [Group G] [Finite G] (π : Set ℕ) : Set G :=\n  {x | ∀ p : ℕ, p.Prime → p ∣ orderOf x → p ∈ π}\n\n/-- A π-subgroup: all prime divisors of its cardinality belong to π. -/\ndef MartinezLargestOrderPrimeTarget.isPiSubgroup {G : Type*} [Group G] [Finite G]\n    (π : Set ℕ) (N : Subgroup G) : Prop :=\n  ∀ p : ℕ, p.Prime → p ∣ Nat.card N → p ∈ π\n\n/-- O_π(G): the supremum of all normal π-subgroups of the finite group G. -/\nnoncomputable def MartinezLargestOrderPrimeTarget.piCore (G : Type*) [Group G] [Finite G] (π : Set ℕ) : Subgroup G :=\n  sSup {N : Subgroup G | N.Normal ∧ MartinezLargestOrderPrimeTarget.isPiSubgroup π N}\n\n/-- |C_G(x)_π| / |G_π|, using the existing centralizer and rational division. -/\nnoncomputable def MartinezLargestOrderPrimeTarget.commutingFraction (G : Type*) [Group G] [Finite G]\n    (π : Set ℕ) (x : G) : ℚ :=\n  (Nat.card {y : G // y ∈ MartinezLargestOrderPrimeTarget.piElements G π ∧ y ∈ Subgroup.centralizer ({x} : Set G)} : ℚ) /\n    (Nat.card {y : G // y ∈ MartinezLargestOrderPrimeTarget.piElements G π} : ℚ)\n\n/-- The unnumbered largest-prime question following Theorem 4.7 in §4 of\narXiv:2307.09868v3: Theorem A with the largest prime divisor of o(x). -/\ndef wishpool_target_prop : Prop :=\n  ∀ (G : Type) [Group G] [Finite G],\n    ∀ π : Set ℕ, (∀ p : ℕ, p ∈ π → p.Prime) → π.Nonempty →\n      ∀ x : G, x ∈ MartinezLargestOrderPrimeTarget.piElements G π → x ∉ MartinezLargestOrderPrimeTarget.piCore G π →\n        ∃ q : ℕ, q.Prime ∧ q ∣ orderOf x ∧\n          (∀ p : ℕ, p.Prime → p ∣ orderOf x → p ≤ q) ∧\n          MartinezLargestOrderPrimeTarget.commutingFraction G π x ≤ 1 / (q : ℚ)\n",
+    "state": "preparing",
+    "target_digest": "b15635c646d04d9a8380bf357916ede0e722e3913572bb26a7240b104258e387"
+  },
+  "target_id": "proposition"
+}

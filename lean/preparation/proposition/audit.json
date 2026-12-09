@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The paper allows singleton and infinite prime sets, both of which are allowed by Set ℕ. The trivial finite group can also be instantiated.",
+      "clause": "finite-group-and-primes",
+      "conclusion": "The same group and prime-set parameters govern the universal assertion of a fixed-element bound for every eligible x.",
+      "definitions": "Group and Finite are typeclass assumptions on G. The set π contains natural numbers constrained individually by Nat.Prime.",
+      "dependencies": "Mathlib supplies the group operations, Finite, Set.Nonempty and natural primality used to state the domains.",
+      "hypotheses": "The presence of a least prime in π in Theorem A entails nonemptiness. The target states that premise explicitly along with primality of all members.",
+      "nonvacuity": "The prime set {2,5} and the finite product of dihedral groups used upstream satisfy these domain premises and admit an eligible element.",
+      "quantifiers": "Theorem A starts with an arbitrary finite group and an arbitrary set of primes. Lean binds G and π universally ahead of the element x.",
+      "scope_and_credit": "The domains are inherited from Martínez’s Theorem A on p. 2. The largest-prime proposal is the separate question on p. 16.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity has order one and belongs to piElements because one has no prime divisors. Divisibility is tested in the naturals.",
+      "clause": "pi-elements",
+      "conclusion": "The same piElements definition controls eligibility and provides the denominator set and the π-filter in the numerator.",
+      "definitions": "The paper describes Gπ as the set of all π-elements on p. 2. In Lean, piElements is the prime-support predicate on orderOf x.",
+      "dependencies": "The predicate uses Mathlib orderOf and natural divisibility. It is defined on a finite group, so every element has a positive finite order.",
+      "hypotheses": "The test uses primes dividing the order of the individual element. The theorem then requires its selected x to satisfy that test.",
+      "nonvacuity": "The identity witnesses nonemptiness of piElements for every π. Eligible nonidentity elements occur in the registered example.",
+      "quantifiers": "For each element x the predicate tests every natural prime p that divides its order, exactly as required by π-membership.",
+      "scope_and_credit": "The π-element convention is used by Martínez throughout the paper and the frozen definition preserves it for the unnumbered question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bottom subgroup belongs to the family and contains the identity. If G itself is a π-group then the join is all of G, leaving no eligible x.",
+      "clause": "normal-pi-core",
+      "conclusion": "The join characterizes the same subgroup Oπ(G) used in the paper to determine which x are subject to the proposed bound.",
+      "definitions": "The cardinality predicate uses Nat.card N. Products of normal π-subgroups are normal and their orders equal the product of their orders divided by the intersection order. The finite join is thus the largest normal π-subgroup.",
+      "dependencies": "Mathlib provides Subgroup.Normal, Nat.card and the subgroup lattice. The π-subgroup order predicate is defined locally immediately above piCore.",
+      "hypotheses": "The set used for the join tests normality alongside the order predicate. Theorem A requires x to lie outside its resulting carrier.",
+      "nonvacuity": "The upstream declaration supplies a proper core in its finite counterexample and an explicit π-element outside that core.",
+      "quantifiers": "The supremum is taken over every normal subgroup N whose order has all prime factors in π, for each given G and π.",
+      "scope_and_credit": "This is the normal π-core of Martínez’s Theorem A and its largest-prime question. The finite subgroup join is the corresponding Lean construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity lies inside every normal π-core and is excluded as x. This implies the order of each eligible x exceeds one.",
+      "clause": "element-eligibility",
+      "conclusion": "The order-prime witness and the inequality are then required for each element meeting both premises.",
+      "definitions": "The paper’s set difference expands into membership in piElements and nonmembership in the carrier of the piCore subgroup.",
+      "dependencies": "The antecedents use the local piElements and piCore definitions, along with the coercion of a Mathlib subgroup to its carrier set.",
+      "hypotheses": "The two Lean implications put both π-membership and core exclusion on the antecedent side of the bound, agreeing with Theorem A.",
+      "nonvacuity": "The fixed refutation supplies membership and core nonmembership for its order-ten element. The two hypotheses can therefore hold together.",
+      "quantifiers": "For each fixed G and π the universal quantifier over x applies the two membership premises to every element individually.",
+      "scope_and_credit": "The eligibility condition comes from Theorem A and the explicit §4 restatement of the introductory largest-prime question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The denominator and numerator both contain the identity, and the numerator set is contained in the denominator set.",
+      "clause": "fixed-element-commuting-fraction",
+      "conclusion": "The rational quotient is precisely the number of π-elements centralizing x divided by the total number of π-elements in G.",
+      "definitions": "Membership in the centralizer of the singleton {x} is equivalent to commuting with x. Conjoining this with π-membership gives the numerator intersection.",
+      "dependencies": "Subgroup.centralizer supplies the centralizer set and Nat.card counts the subtypes. The explicit casts use rational division.",
+      "hypotheses": "The group is finite, and the identity belongs to piElements for any π. These facts give finite cardinalities and a positive denominator.",
+      "nonvacuity": "The identity makes the quotient defined for every group and prime set. The registered refutation gives the concrete eligible fraction 1/4.",
+      "quantifiers": "The fraction fixes x first and counts possible y through the two finite subtypes. The theorem applies this calculation to each eligible x.",
+      "scope_and_credit": "Theorem A uses this fixed-element fraction. The distinct pair probability Prπ(G) is introduced separately on the same page.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An element whose order is a prime power yields its sole prime divisor as the unique maximum. Positive finite order rules out unbounded divisors.",
+      "clause": "largest-prime-of-order",
+      "conclusion": "The witness q selected by these constraints is unique and is the number used in the reciprocal bound for the particular x.",
+      "definitions": "Primality, divisibility of orderOf x and domination of each prime divisor together define the largest prime dividing the element order.",
+      "dependencies": "The maximum is expressed directly using natural primality, divisibility and order, with orderOf supplied by Mathlib.",
+      "hypotheses": "Core nonmembership rules out x equal to the identity. Its finite order therefore exceeds one, so a maximum exists in its finite nonempty set of prime divisors.",
+      "nonvacuity": "The registered example has order 10. Its prime divisors are 2 and 5, so the maximum used by the original question is 5.",
+      "quantifiers": "The existential q follows the universal choice of x. Every prime divisor p of orderOf x must be at most that q.",
+      "scope_and_credit": "The maximum is the prime dividing the element order specified in Martínez’s §4 question. The least-prime version on p. 2 is a separate source question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the fraction equals 1/q, the target includes that case. The nonzero cardinality and the primality of q make both divisions ordinary rational ratios.",
+      "clause": "weak-reciprocal-bound",
+      "conclusion": "The Lean symbol ≤ points from the commuting fraction to 1/q, exactly as in the original proposed inequality, with equality permitted.",
+      "definitions": "The left side is the rational fixed-element fraction defined above. The right side is the rational reciprocal of the maximum prime q.",
+      "dependencies": "The final conjunct uses the local commutingFraction definition and Mathlib rational division and order. Its Lean declaration is the affirmative proposition.",
+      "hypotheses": "The side conditions on x and q guarantee positive denominators for the commuting fraction and the reciprocal respectively.",
+      "nonvacuity": "The fixed declaration gives a valid instance with maximum q equal to 5 and fraction 1/4. The strict excess over 1/5 refutes the universal bound.",
+      "quantifiers": "The inequality is the last conjunct on the maximum-prime witness after the universal group, prime-set and eligible-element binders.",
+      "scope_and_credit": "Martínez posed the universal bound in the fixed paper. TrureTuring’s result establishes its negation and is separately credited in the solution.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "76ab9403ad2a4805f5e79f40f47cb936ca58600cb46d5695aa1e9870bb97069b",
+  "repository": "lean4human/L4H-20261209-221259-0ED3-MartinezLargestOrderPrimeCommuting",
+  "reviewer_operation": "site-review-3Z_57LbUQLgI-7m-h5g7hI-MgCLO3r8d20KY0n4H1I4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Theorem A in §1, p. 2, and the final paragraph of §4 on p. 16 provide the full largest-order-prime question. The frozen manuscript and Lean target pair each domain and eligibility condition with the definitions of π-elements, the normal π-core and the fixed-element fraction. The last two clauses identify the maximum prime divisor and retain the weak reciprocal inequality. The first question after Theorem B is the introductory mention of this refinement, as the final paragraph of §4 explicitly states. The second question there replaces the bound by the reciprocal of the smallest prime dividing the element order and has a separate scope. The fixed paper asks whether the bound holds, so the positive universal inequality is registered and the separate TrureTuring declaration is a refutation.",
+  "source_digest": "f7efde9d09cbf11e4b79e0e446872b5f13e529e81e0aa82fc88484259d5d36da",
+  "target_id": "proposition"
+}
