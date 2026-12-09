@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-221259-0ED3-MartinezLargestOrderPrimeCommuting",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be a finite group, let $\\pi$ be a nonempty set of primes, and let $x\\in G_\\pi\\setminus O_\\pi(G)$. Write $o(x)$ for the order of $x$, and let $q$ be its largest prime divisor. Does the bound\n\n$$\\frac{|C_G(x)_\\pi|}{|G_\\pi|}\\le \\frac{1}{q}$$\n\nhold for all such $G$, $\\pi$, and $x$?",
+          "title": "Martínez’s largest prime divisor question for commuting π-elements",
+          "value": "Theorem A bounds the proportion of $\\pi$-elements commuting with a fixed $x$ by $1/p$, where $p$ is the smallest prime in $\\pi$. The question asks whether the order of $x$ supplies a sharper bound."
+        },
+        "zh": {
+          "statement": "设 $G$ 为有限群，$\\pi$ 为非空的素数集合，且 $x\\in G_\\pi\\setminus O_\\pi(G)$。记 $x$ 的阶为 $o(x)$，令 $q$ 为 $o(x)$ 的最大素因子。对于所有这样的 $G$、$\\pi$ 和 $x$，下列不等式是否成立？\n\n$$\\frac{|C_G(x)_\\pi|}{|G_\\pi|}\\le \\frac{1}{q}$$",
+          "title": "Martínez 关于 π-元素交换比例的最大素因子问题",
+          "value": "定理 A 用 $1/p$ 作为与固定元素 $x$ 交换的 $\\pi$-元素所占比例的上界，其中 $p$ 是 $\\pi$ 中最小的素数。此题询问能否利用 $x$ 的阶给出更严格的上界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Juan Martínez"
+        ],
+        "locator": "arXiv:2307.09868v3, §4, final paragraph immediately after the proof of Theorem 4.7, printed and PDF p. 16. Theorem A and the introductory discussion following Theorem B are in §1, p. 2.",
+        "path": "README.md",
+        "prior_credit": "Juan Martínez proved Theorem A with the reciprocal of the smallest prime in π and asked whether the largest prime divisor of the element order could be used. TrureTuring formalized a counterexample to the proposed replacement in the cited fixed declaration.",
+        "revision": "8c5d954f1541153b65f7f64ee5352ee0318c2f01",
+        "sha256": "f7efde9d09cbf11e4b79e0e446872b5f13e529e81e0aa82fc88484259d5d36da"
+      },
+      "state": "preparing",
+      "target_digest": "b15635c646d04d9a8380bf357916ede0e722e3913572bb26a7240b104258e387"
+    }
+  }
 }
