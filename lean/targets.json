@@ -24,6 +24,30 @@
           "value": "定理 A 用 $1/p$ 作为与固定元素 $x$ 交换的 $\\pi$-元素所占比例的上界，其中 $p$ 是 $\\pi$ 中最小的素数。此题询问能否利用 $x$ 的阶给出更严格的上界。"
         }
       },
+      "review": {
+        "boundary_cases": "The identity is a π-element and belongs to the normal π-core. It contributes to the positive denominator and is excluded as x, so the order of x has at least one prime divisor. When no x qualifies the universal implication is vacuous on that group and prime set.",
+        "correspondence": {
+          "conclusion": "For each eligible x the maximal prime q dividing its order provides the proposed upper bound 1/q on the fixed-element fraction, with equality allowed.",
+          "correspondence": "The order, subgroup and centralizer definitions give the indicated finite cardinalities. Both sides are rational, and the maximality inequalities uniquely identify the prime selected in the paper.",
+          "definitions": "Element orders determine π-membership, subgroup orders determine normal π-subgroups, and the singleton centralizer gives the elements commuting with the fixed x. The normal π-core is the join of those normal subgroups.",
+          "hypotheses": "The source ranges over finite groups, nonempty sets of primes and elements in the set difference between the π-elements and the normal π-core. The Lean prime-membership and nonemptiness premises encode these assumptions.",
+          "reviewer": "site-review-3Z_57LbUQLgI-7m-h5g7hI-MgCLO3r8d20KY0n4H1I4",
+          "scope": "The target covers the largest-prime refinement of Theorem A. The original Theorem A retains its least-prime-in-π bound, Theorem B has a generalized Fitting subgroup hypothesis, and the smallest prime dividing the element order is a separate question in §1.",
+          "source_statement": "The final paragraph of §4, p. 16, asks for Theorem A with the reciprocal of the largest prime dividing the order of x. Theorem A on p. 2 gives the finite-group and core-exclusion hypotheses."
+        },
+        "dependencies": "The target imports Mathlib for finite cardinality, orderOf, subgroup joins, the singleton centralizer and rational arithmetic. The separately credited refutation imports the fixed TrureTuring declaration through Solution.lean.",
+        "domains": "The Lean proposition ranges over finite group types, arbitrary sets of natural primes and elements of the group. Every finite group can be represented on a finite carrier in Type by transport of structure.",
+        "evidence": {
+          "audit_sha256": "6e2e96b2dfbc88ecb2b98199ef71db6b9b189d4ffc683d4fb020bd5c78e5b5d7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "76ab9403ad2a4805f5e79f40f47cb936ca58600cb46d5695aa1e9870bb97069b"
+        },
+        "nonvacuity": "The fixed upstream result exhibits an eligible element of order 10 in the product of dihedral groups of orders 6 and 10 for the prime set {2,5}. The maximum prime is 5 and the computed fraction is 1/4.",
+        "preparer": "site-publication-8c5d954f1541153b65f7f64ee5352ee0318c2f01",
+        "reviewer": "site-review-3Z_57LbUQLgI-7m-h5g7hI-MgCLO3r8d20KY0n4H1I4",
+        "source_sha256": "f7efde9d09cbf11e4b79e0e446872b5f13e529e81e0aa82fc88484259d5d36da",
+        "target_digest": "b15635c646d04d9a8380bf357916ede0e722e3913572bb26a7240b104258e387"
+      },
       "source": {
         "authors": [
           "Juan Martínez"
@@ -34,7 +58,7 @@
         "revision": "8c5d954f1541153b65f7f64ee5352ee0318c2f01",
         "sha256": "f7efde9d09cbf11e4b79e0e446872b5f13e529e81e0aa82fc88484259d5d36da"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b15635c646d04d9a8380bf357916ede0e722e3913572bb26a7240b104258e387"
     }
   }
